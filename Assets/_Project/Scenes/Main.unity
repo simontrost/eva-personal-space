@@ -887,6 +887,43 @@ MonoBehaviour:
   turnStartAngle: 45
   turnStopAngle: 12
   turnBlendSeconds: 0.18
+--- !u!114 &1086430069
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1086430062}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1699dde26ec346f5887d2bd758d4374e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EvaPersonalSpaceIntegration
+--- !u!114 &1086430070
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1086430062}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5d314a2252084d5796a1d75b4289ad43, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Eva.PersonalSpace::Eva.PersonalSpace.PersonalSpaceController
+  userPosition: {fileID: 0}
+  distances:
+    hardMinimum: 0.8
+    softMinimum: 1.2
+    preferred: 1.6
+    softMaximum: 2
+    hardMaximum: 3.5
+    reactionDelay: 0.4
+  approachSpeed: 0.7
+  retreatSpeed: 0.85
+  obstacleLayers:
+    serializedVersion: 2
+    m_Bits: 51
 --- !u!1001 &1160973446
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1608,6 +1645,12 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 5d086e0002e984146b3cb6a156b413de, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1086430067}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 5d086e0002e984146b3cb6a156b413de, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1086430070}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 5d086e0002e984146b3cb6a156b413de, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1086430069}
     - targetCorrespondingSourceObject: {fileID: 3397826966216260623, guid: 5d086e0002e984146b3cb6a156b413de, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1752107172}

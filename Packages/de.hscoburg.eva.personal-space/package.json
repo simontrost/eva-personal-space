@@ -1,0 +1,7 @@
+{
+  "name": "de.hscoburg.eva.personal-space",
+  "version": "0.1.0",
+  "displayName": "EVA Personal Space",
+  "description": "Configurable horizontal interpersonal distance for embodied agents.",
+  "unity": "6000.3"
+}
