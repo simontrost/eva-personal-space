@@ -58,17 +58,23 @@ namespace Eva.PersonalSpace
                 return Motion = PersonalSpaceMotion.Retreat;
             }
 
+            if (distance > distances.hardMaximum)
+            {
+                Reset();
+                return Motion = PersonalSpaceMotion.Approach;
+            }
+
             if (Motion == PersonalSpaceMotion.Retreat && distance < distances.preferred)
                 return Motion;
             if (Motion == PersonalSpaceMotion.Approach &&
-                distance > distances.preferred && distance <= distances.hardMaximum)
-                return Motion;
+                distance > distances.preferred)
+                return Motion; ;
 
             Motion = PersonalSpaceMotion.Hold;
             var wanted = PersonalSpaceMotion.Hold;
             if (distance < distances.softMinimum)
                 wanted = PersonalSpaceMotion.Retreat;
-            else if (distance > distances.softMaximum && distance <= distances.hardMaximum)
+            else if (distance > distances.softMaximum)
                 wanted = PersonalSpaceMotion.Approach;
 
             if (wanted == PersonalSpaceMotion.Hold)
