@@ -180,6 +180,12 @@
       },
       "url": "https://packages.unity.com"
     },
+    "de.hscoburg.eva.personal-space": {
+      "version": "file:de.hscoburg.eva.personal-space",
+      "depth": 0,
+      "source": "embedded",
+      "dependencies": {}
+    },
     "com.unity.modules.accessibility": {
       "version": "1.0.0",
       "depth": 0,

@@ -924,6 +924,24 @@ MonoBehaviour:
   obstacleLayers:
     serializedVersion: 2
     m_Bits: 51
+--- !u!114 &1086430071
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1086430062}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1b9b51345a543894a938c3da1add39ac, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EVAPersonalSpaceLocomotion
+  personalSpace: {fileID: 1086430070}
+  animationController: {fileID: 1086430064}
+  appearanceController: {fileID: 1086430063}
+  blendSeconds: 0.2
+  clipTransitionSeconds: 0.08
+  useStartStopClips: 0
 --- !u!1001 &1160973446
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1651,6 +1669,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 5d086e0002e984146b3cb6a156b413de, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1086430069}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 5d086e0002e984146b3cb6a156b413de, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1086430071}
     - targetCorrespondingSourceObject: {fileID: 3397826966216260623, guid: 5d086e0002e984146b3cb6a156b413de, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1752107172}
