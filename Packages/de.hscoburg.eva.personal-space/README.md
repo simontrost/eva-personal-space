@@ -2,21 +2,25 @@
 
 Der Controller misst den horizontalen Abstand zum Nutzer und verschiebt den EVA-Root auf der XZ-Ebene. Die Standardwerte entsprechen dem Entwurf für das Projekt.
 
-## Im EVA-Projekt einbauen
+## Verhaltensprofile in der EVA-Szene
 
-1. Den Play-Modus beenden. Die beiden Ordner aus dem ZIP, `Assets` und `Packages`, in den Ordner `eva-personal-space` kopieren. Beide enthalten ausschließlich neue Dateien. Vorhandene Projektordner zusammenführen.
-2. In Unity `Assets/_Project/Scenes/Main.unity` öffnen. In der **Hierarchy** den Eintrag **EVA_Avatar** auswählen.
-3. Im Inspector **Add Component → Personal Space Integration** auswählen. Unity fügt den **Personal Space Controller** automatisch hinzu. **User Position** kann leer bleiben. Eure Desktop-Steuerung und der VR-Modus nutzen beide die Main Camera.
-4. Szene speichern, **Play** drücken und das Gespräch starten. Beim Start und bei geöffnetem EVA-Menü pausiert der Adapter die Abstandsregelung.
+In `Assets/_Project/Scenes/Main.unity` sind die Komponenten am Objekt **EVA_Avatar** eingerichtet. Im Play-Modus unter **02 BEHAVIOUR** einen Stil wählen und **Start conversation** oder **Continue conversation** drücken. Diese Auswahl legt auch die Personal-Space-Werte fest. Die Abstandsregelung pausiert, solange das Menü geöffnet ist.
+
+| Verhalten | Harte Untergrenze | Weiche Untergrenze | Zielabstand | Weiche Obergrenze | Harte Obergrenze | Reaktionszeit | Annäherung / Rückzug |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Neutral | 0,80 m | 1,20 m | 1,60 m | 2,00 m | 3,50 m | 0,40 s | 0,70 / 0,85 m/s |
+| Friendly | 0,65 m | 0,95 m | 1,30 m | 1,75 m | 3,25 m | 0,55 s | 0,80 / 0,70 m/s |
+| Expressive | 0,95 m | 1,40 m | 1,85 m | 2,25 m | 3,75 m | 0,20 s | 0,90 / 1,05 m/s |
+
+Die Reaktionszeit gilt an den weichen Schwellen. Jenseits der harten Schwellen reagiert EVA sofort: Sie weicht bei zu kleinem Abstand zurück und nähert sich bei zu großem Abstand an. Die Werte für Friendly und Expressive sind Startwerte für den Vergleich.
+
+Zum Einstellen außerhalb des Play-Modus **EVA_Avatar** in der Hierarchy wählen. **Personal Space Integration** zeigt die drei Profile Neutral, Friendly und Expressive. Halte den Mauszeiger über eine Feldbezeichnung, um ihre Bedeutung zu sehen. Bei installierter Integration zeigt der **Personal Space Controller** nur die gemeinsamen Einstellungen für Nutzerposition und Hindernis-Layer. Die Neutral-Werte werden weiterhin dort gespeichert und sind im eigenständigen Controller direkt editierbar. Szene speichern, um Einstellungen zu behalten. Wenn **User Position** leer ist, nutzt der Controller die Main Camera.
 
 ## Im Desktop-Modus ausprobieren
 
-- Langsam auf EVA zugehen und bei etwa 1 m stehen bleiben. Nach 0,4 s sollte EVA auf ungefähr 1,6 m zurückweichen. Bei weniger als 0,8 m soll sie ohne Wartezeit reagieren.
-- Auf ungefähr 2,5 m zurückgehen und stehen bleiben. Nach 0,4 s sollte EVA näherkommen. Oberhalb von 3,5 m endet die automatische Annäherung.
-- Für einen Kollisionscheck einen Würfel mit Box Collider so in den Laufweg stellen, dass EVA daneben startet. EVA sollte vor dem Würfel stehen bleiben. `Obstacle Layers` im Inspector bestimmt, welche Collider berücksichtigt werden.
-- Schwellen und Geschwindigkeit lassen sich im **Personal Space Controller** ändern. Der Zielabstand ist **Preferred**. Für einen Vergleich kann er beispielsweise auf 1,9 m gesetzt werden.
-
-Die Bewegung ist in dieser Version eine einfache Verschiebung. Laufanimation, seitliches Ausweichen und räumliche Stimme folgen später. Der Kollisionscheck prüft die gerade Bewegungsrichtung. Positionen, die bereits mit Hindernissen überlappen, sollte die Szene vermeiden.
+- Bei ungefähr 1 m stehen bleiben. Friendly sollte stehen bleiben, Neutral nach etwa 0,4 s zurückweichen und Expressive schon nach etwa 0,2 s weiter zurückweichen.
+- Das Einstellungsmenü mit **M** wieder öffnen, einen anderen Stil wählen und das Gespräch fortsetzen. Der Test soll mit den Werten des neu gewählten Stils reagieren.
+- Für einen Kollisionscheck einen Würfel mit Box Collider in den unmittelbaren Bewegungsweg stellen. `Obstacle Layers` bestimmt, welche Collider berücksichtigt werden.
 
 ## Paket separat verwenden
 

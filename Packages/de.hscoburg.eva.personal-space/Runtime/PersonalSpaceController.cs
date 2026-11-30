@@ -9,11 +9,14 @@ namespace Eva.PersonalSpace
         [Tooltip("Uses the active Main Camera when no target is assigned.")]
         [SerializeField] private Transform userPosition;
 
-        [Header("Distance in metres")]
+        [Header("Default distances in metres")]
+        [Tooltip("Distance thresholds, preferred distance and reaction delay used for Neutral.")]
         [SerializeField] private PersonalSpaceDistances distances = PersonalSpaceDistances.Default;
 
         [Header("Movement")]
+        [Tooltip("EVA's movement speed toward you, in metres per second.")]
         [Min(0f), SerializeField] private float approachSpeed = 0.7f;
+        [Tooltip("EVA's movement speed away from you, in metres per second.")]
         [Min(0f), SerializeField] private float retreatSpeed = 0.85f;
         [Tooltip("Only colliders on these layers can stop a step.")]
         [SerializeField] private LayerMask obstacleLayers = Physics.DefaultRaycastLayers;
@@ -27,10 +30,16 @@ namespace Eva.PersonalSpace
         private Transform lastTarget;
         private Vector3 lastAway;
         private bool interactionActive = true;
+        private PersonalSpaceProfile? profileOverride;
 
         public float CurrentDistance { get; private set; } = float.NaN;
         public PersonalSpaceMotion CurrentMotion => policy.Motion;
         public bool ObstacleAhead { get; private set; }
+
+        public void SetProfileOverride(PersonalSpaceProfile? profile)
+        {
+            profileOverride = profile?.Normalized();
+        }
 
         public void SetInteractionActive(bool active)
         {
@@ -61,7 +70,7 @@ namespace Eva.PersonalSpace
             if (CurrentDistance > ArrivalTolerance)
                 lastAway = away / CurrentDistance;
 
-            PersonalSpaceDistances limits = distances.Ordered();
+            PersonalSpaceDistances limits = profileOverride?.distances ?? distances.Ordered();
             PersonalSpaceMotion motion = policy.Step(CurrentDistance, Time.deltaTime, limits);
             if (motion == PersonalSpaceMotion.Hold)
             {
@@ -82,7 +91,9 @@ namespace Eva.PersonalSpace
                 direction = -direction;
 
             float remaining = Mathf.Abs(limits.preferred - CurrentDistance);
-            float speed = retreat ? retreatSpeed : approachSpeed;
+            float speed = retreat
+                ? profileOverride?.retreatSpeed ?? retreatSpeed
+                : profileOverride?.approachSpeed ?? approachSpeed;
             float requested = Mathf.Min(remaining, speed * Time.deltaTime);
             float allowed = LimitStep(target, direction, requested);
             ObstacleAhead = allowed < requested;
