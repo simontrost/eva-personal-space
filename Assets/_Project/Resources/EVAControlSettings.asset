@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4e18ce9134e642788082320e74ee6b6f, type: 3}
   m_Name: EVAControlSettings
   m_EditorClassIdentifier: Assembly-CSharp::EVAControlSettings
-  mode: 0
+  mode: 1
   vrPanelDistance: 2
   vrMenuWidth: 1
   vrTextWidth: 1.6
